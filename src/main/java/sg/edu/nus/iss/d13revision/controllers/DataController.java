@@ -7,20 +7,26 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.javafaker.Faker;
 
+import lombok.extern.slf4j.Slf4j;
+
 @RestController
+@Slf4j
 public class DataController {
     @GetMapping("/")
     public String healthCheck() {
+        log.info("Health Check request received");
         return "HEALTH CHECK OK!";
     }
 
     @GetMapping("/version")
     public String version() {
+        log.info("Version request received");
         return "The actual version is 1.0.0";
     }
 
     @GetMapping("/nations")
     public JsonNode getRandomNations() {
+        log.info("Fetching all nations from controller");
         var objectMapper = new ObjectMapper();
         var faker = new Faker();
         var nations = objectMapper.createArrayNode();
